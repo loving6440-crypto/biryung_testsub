@@ -1,0 +1,50 @@
+/* 비령 play — 초록동색 화면 스타일 위에 덮는 비령 설정. 이 파일도 .play-scope 안쪽으로 들어간다(& = .play-scope). */
+& {
+  /* 비령 팔레트: 감청 바탕 + 낡은 금 · 옥 · 연지 */
+  --c-ink: #0b1522; --c-ink-raised: #101e2e; --c-ink-muted: #172a3a;
+  --c-gold: #e6cf9c; --c-gold-dim: #806e50; --c-gold-fill: #d5b579;
+  --c-crimson: #d56b69; --c-paper: #efe6ce; --c-mana: #68a9b9; --c-spirit: #d4b078;
+  --c-shade: #07111b; --c-edge: #cfd8cd;
+  --facet-main: #d5b579; --facet-beast: #c66a6c;
+  --panel-from: #101e2e; --panel-to: #101e2e; --stage-glow: #0b1522; --stage-base: #0b1522;
+  --scrim: rgb(2 5 12 / 0.83);
+  --loc-mainHall: #68a9b9; --loc-annex: #7fbccb; --loc-dorm: #efe6ce; --loc-gym: #d56b69; --loc-shrine: #d4b078; --loc-infirmary: #4f948d;
+  --pixel-frame: #d0af73; --pixel-frame-cool: #4f948d; --pixel-red: #d56b69;
+  /* 글꼴은 메인 화면이 정한 --ui-font-family 를 그대로 물려받는다 */
+  --font-sans: var(--ui-font-family); --font-serif: var(--ui-font-family); --font-myeongjo: var(--ui-font-family);
+  /* 페이지 안에 끼워 넣는 부품이므로 화면 전체를 차지하지 않는다 */
+  width: auto; max-width: none; height: auto; min-height: 0; overflow: visible;
+  background: transparent; color: var(--c-paper); font-family: var(--ui-font-family); font-size: 14px; line-height: 1.5;
+  text-align: left; image-rendering: auto; transition: none;
+}
+/* vD.06.1 화이트 모드: 아주 희미한 녹색이 도는 백색 + 녹색 · 적색 강조 */
+html[data-theme="light"] & {
+  --c-ink: #f2f7f0; --c-ink-raised: #fbfdf9; --c-ink-muted: #e8f0e5;
+  --c-gold: #2f7a4c; --c-gold-dim: #9cc4a8; --c-gold-fill: #3a8a58;
+  --c-crimson: #c9485b; --c-paper: #1f3527; --c-mana: #2f7fa8; --c-spirit: #c99a1c;
+  --c-shade: #7fa889; --c-edge: #1f3527;
+  --facet-main: #3a8a58; --facet-beast: #c9485b;
+  --panel-from: #fbfdf9; --panel-to: #f4f8f1; --panel-border: rgb(58 138 88 / .3); --stage-glow: #fbfdf9; --stage-base: #eef4eb;
+  --scrim: rgb(31 53 39 / 0.45); --dot: rgb(111 166 118 / .2);
+  --loc-mainHall: #2f7fa8; --loc-annex: #7a6a3c; --loc-dorm: #6f5fb5; --loc-gym: #c9485b; --loc-shrine: #b8860b; --loc-infirmary: #2f8f5f;
+  --pixel-frame: #3a8a58; --pixel-frame-cool: #2f7fa8; --pixel-red: #c9485b;
+  color: var(--c-paper);
+}
+html[data-theme="light"] & .flat-btn:not(:disabled) :is(.text-gold, .text-paper, [class*="text-paper/"]) { color: var(--c-ink-raised); }
+.font-serif, .font-myeongjo { font-family: var(--ui-font-family); }
+h1, h2, h3, h4 { letter-spacing: 0; }
+&#playPortal { position: static; }
+
+/* vC.06 아이템 이름은 줄이지 않고 줄을 바꿔 다 보인다(가장 긴 이름: 무언가멋진천이꽂힌알코올램프) */
+:is([data-item],[data-slot],[data-bench-item],[data-hunt-item],[data-bag-item],[data-sell-item],[data-store-item],[data-gift-item],[data-locker-item]) .truncate,
+button:has(> svg[data-item-kind]) > .truncate, div:has(> svg[data-item-kind]) > .truncate, li:has(> svg[data-item-kind]) .truncate {
+  white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.22;
+}
+/* vD.02 아이템 마우스오버 설명(마우스 바로 위) */
+/* vD.02 가방에 넣을 것으로 고른 칸 */
+.play-scope [data-bag-picked="1"]{outline:2px solid #e9cf98;outline-offset:-2px;background:rgba(233,207,152,.16)}
+/* vD.02.3 전투 글 강조 */
+.emph-num{color:#ff8a7a;font-weight:700}
+.emph-key{color:#f2d24a;font-weight:700;text-decoration:underline;text-decoration-color:rgba(242,210,74,.5);text-underline-offset:2px}
+.emph-status{color:#ffb86b;font-weight:700}
+.emph-soft{color:#9fd3a8;font-weight:700}

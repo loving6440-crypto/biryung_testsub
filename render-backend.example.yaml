@@ -1,0 +1,23 @@
+# 비령은 v0.5부터 단일 Web Service가 저장소 맨 위의 화면 파일(index.html 등)과 API를 모두 제공합니다.
+# 다른 React/초록동색 서버를 공유하지 않습니다.
+# 권장 배포: 루트의 render.yaml 사용. 아래는 별도의 서비스명 예시입니다.
+services:
+  - type: web
+    name: biryeong-standalone
+    runtime: node
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DB_POOL_SIZE
+        value: "5"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: BIRYEONG_ADMIN_USERNAME
+        sync: false
+      - key: BIRYEONG_ADMIN_PASSWORD
+        sync: false

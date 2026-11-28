@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; font-src 'self' data: https://cdn.jsdelivr.net; media-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#070e1b">
+  <meta name="description" content="秘靈 · 비령 — 무속의 후손들을 위한 16bit 한국풍 오컬트 RPG">
+  <title>秘靈 | 비령</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-kopub@1.0">
+  <link rel="stylesheet" href="styles.css?v=V.01-codex1">
+  <link rel="stylesheet" href="play/play.css?v=V.01">
+  <link rel="stylesheet" href="theme-light.css?v=V.01">
+  <script src="theme-boot.js?v=V.01"></script>
+  <script src="game-data.js?v=V.01" defer></script>
+  <script src="config.js?v=V.01" defer></script>
+  <script src="auth.js?v=V.01" defer></script>
+  <script src="titles.js?v=V.01" defer></script>
+  <script src="titles2.js?v=V.01" defer></script>
+  <script src="titles-final.js?v=V.01" defer></script>
+  <script src="story.js?v=V.01" defer></script>
+  <script src="play/play.js?v=V.01-price" defer></script>
+  <script src="story-data.js?v=V.01" defer></script>
+  <script src="sync.js?v=V.01" defer></script>
+  <script src="codex-data.js?v=V.01-pricefix1" defer></script>
+  <script src="app.js?v=V.01-final" defer></script>
+  <script src="quest.js?v=V.01" defer></script>
+  <script src="opening.js?v=V.01" defer></script>
+  <script src="server.js?v=V.01" defer></script>
+  <script src="market.js?v=V.01" defer></script>
+  <script src="cafe.js?v=V.01" defer></script>
+  <script src="adapt.js?v=V.01" defer></script>
+  <script src="beast-event.js?v=V.01" defer></script>
+  <script src="bgm.js?v=V.01" defer></script>
+  <script src="community.js?v=V.01" defer></script>
+  <script src="party-log.js?v=V.01" defer></script>
+  <script src="party.js?v=V.01-bell" defer></script>
+  <link rel="stylesheet" href="community.css?v=V.01-bell">
+</head>
+<body>
+  <div class="world-dots" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-seal" src="assets/favicon.svg" alt="" width="42" height="42">
+        <div>
+          <strong>秘靈 <span class="brand-korean">비령</span></strong>
+          <small>秘靈 · THE UNSEEN BLOODLINE</small>
+        </div>
+      </div>
+      <div class="header-mid"><span class="tiny-flame">✦</span> 入山者 案內所 <span class="tiny-flame">✦</span></div>
+      <nav class="top-buttons" aria-label="게임 메뉴">
+        <button class="chip-button" id="onlineBtn" type="button">접속자 확인하기 <span>◉</span></button>
+        <button class="chip-button chip-gold" id="journalBtn" type="button" title="내 프로필 열기">나의 기록 <span id="journalCount">人</span></button>
+        <button class="chip-button" id="accountBtn" type="button" title="로그아웃">로그아웃 <span id="accountName"></span></button>
+        <div class="font-control" id="themeControl">
+          <button class="chip-button font-toggle" id="themeToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" title="테마 관리">彩 <span>테마 관리 ▾</span></button>
+          <div class="font-menu theme-menu" id="themeMenu" hidden role="group" aria-label="테마 관리">
+            <div class="font-menu-header"><span>테마 관리</span><button type="button" class="font-menu-close" id="fontClose" aria-label="테마 관리 닫기">✕</button></div>
+            <p class="theme-label">화면</p>
+            <div class="theme-modes" id="themeModes">
+              <button type="button" class="theme-mode" data-theme-pick="dark"><b>다크 모드</b><small>감청 바탕 · 금빛 강조</small></button>
+              <button type="button" class="theme-mode" data-theme-pick="light"><b>화이트 모드</b><small>옅은 녹백 바탕 · 녹 · 적 강조</small></button>
+            </div>
+            <p class="theme-label">소리</p>
+            <div class="theme-sound">
+              <div class="theme-row"><span>♪ 음악</span><button type="button" class="theme-switch" id="musicSwitch" aria-pressed="true">켜짐</button></div>
+              <label class="theme-row theme-vol"><span>음악 크기</span><input type="range" id="musicVol" min="0" max="100" step="5" aria-label="음악 크기"><small id="musicVolText"></small></label>
+              <div class="theme-row"><span>♫ 효과음</span><button type="button" class="theme-switch" id="sfxSwitch" aria-pressed="true">켜짐</button></div>
+              <small class="font-note">음악 — 커뮤: 국악 · 일반 전투 · 보스 전투. 이야기를 보는 동안에는 잠시 멈췄다가 이어진다.</small>
+            </div>
+            <p class="theme-label">글꼴 · 갈무리 · KoPub 돋움 · KoPub 바탕</p>
+            <div id="fontOptions" class="font-options"></div>
+            <div class="font-preview" id="fontPreview">秘靈 · 비령 가나다 123</div>
+            <small class="font-note" id="fontNotice"></small>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero" id="hero" data-page="0" aria-labelledby="heroTitle" aria-roledescription="carousel">
+      <div class="hero-landscape" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-pagetint" aria-hidden="true"></div>
+      <img class="hero-canopy" src="assets/canopy.png" alt="" aria-hidden="true">
+      <div class="hero-track" id="heroTrack">
+        <div class="hero-slide" data-colour="blue" aria-label="1 / 5 · 청">
+          <div class="hero-content">
+            <p class="hero-overline">THE CHILDREN OF THE VANISHED · 第一章</p>
+            <div class="hero-title-row"><span class="hero-mark">「</span><h1 id="heroTitle">秘靈</h1><span class="hero-mark">」</span></div>
+            <p class="hero-tagline">비령 · 무당들이 사라진 밤, 그 자식들이 산으로 모였다.</p>
+          </div>
+        </div>
+        <div class="hero-slide" data-colour="red" aria-label="2 / 5 · 적 · 비령 통합안내사항">
+          <div class="hero-content"><p class="hero-overline">赤 · 南 · 案內</p><div class="hero-title-row"><span class="hero-mark">「</span><p class="hero-page-title is-text">비령 통합안내사항</p><span class="hero-mark">」</span></div><p class="hero-tagline"><a class="hero-link" href="https://docs.google.com/document/d/1K2-S1SxB3rrrBRc1oMBVMZRg9Nbv8XIJ5Lbwo2yoii4/edit?tab=t.0" target="_blank" rel="noopener">눌러서 안내 문서 열기 ↗</a></p></div>
+        </div>
+        <div class="hero-slide" data-colour="yellow" aria-label="3 / 5 · 황 · 비령 카페">
+          <div class="hero-content"><p class="hero-overline">黃 · 中央 · 茶房</p><div class="hero-title-row"><span class="hero-mark">「</span><p class="hero-page-title is-text">비령 카페</p><span class="hero-mark">」</span></div><p class="hero-tagline"><a class="hero-link" href="https://cafe.naver.com/biryungkic102" target="_blank" rel="noopener">눌러서 카페로 가기 ↗</a></p></div>
+        </div>
+        <div class="hero-slide" data-colour="white" aria-label="4 / 5 · 백">
+          <div class="hero-content"><p class="hero-overline">白 · 西</p><div class="hero-title-row"><span class="hero-mark">「</span><p class="hero-page-title">白</p><span class="hero-mark">」</span></div><p class="hero-tagline">흰 쪽 · 아직 비어 있는 페이지</p></div>
+        </div>
+        <div class="hero-slide" data-colour="black" aria-label="5 / 5 · 흑">
+          <div class="hero-content"><p class="hero-overline">黑 · 北</p><div class="hero-title-row"><span class="hero-mark">「</span><p class="hero-page-title">黑</p><span class="hero-mark">」</span></div><p class="hero-tagline">검은 쪽 · 아직 비어 있는 페이지</p></div>
+        </div>
+      </div>
+      <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="이전 배너">‹</button>
+      <button type="button" class="hero-arrow hero-arrow-next" id="heroNext" aria-label="다음 배너">›</button>
+      <div class="five-colours" id="heroDots" role="tablist" aria-label="배너 쪽 고르기">
+        <button type="button" role="tab" aria-label="청 · 1쪽" aria-selected="true"></button><button type="button" role="tab" aria-label="적 · 2쪽" aria-selected="false"></button><button type="button" role="tab" aria-label="황 · 3쪽" aria-selected="false"></button><button type="button" role="tab" aria-label="백 · 4쪽" aria-selected="false"></button><button type="button" role="tab" aria-label="흑 · 5쪽" aria-selected="false"></button>
+      </div>
+      <div class="hero-sidelabel hero-sidelabel-left">江原道 · 飛靈山</div>
+      <div class="hero-sidelabel hero-sidelabel-right">山門 開放 · UNKNOWN</div>
+      <div class="hero-bottom"><span><i class="status-pixel"></i> <span id="communityConnectionStatus">학당 통신 · 연결 확인 중</span></span><span>제1기 입산 안내서 — 문서 001</span></div>
+    </section>
+
+    <div class="dispatch" role="note">
+      <div class="dispatch-badge">긴급 속보</div>
+      <div class="dispatch-text">2036.01.01 · 새해 첫날 아침, 전국 무속인 실종. 비령(秘靈) 통합 신탁 가동 — 응답 정확도 100%. 무당의 자녀들, 3월 1일 비령산 학당으로 입산 조치.</div>
+      <div class="dispatch-spark">◆ ◆ ◆</div>
+    </div>
+
+    <main class="main-layout" id="mainContent">
+      <div class="home-view" id="homeView">
+      <aside class="lore-panel pixel-panel" aria-labelledby="loreHeading">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div><div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="panel-heading"><span>기밀 문서</span><span>NO. 001</span></div>
+        <div class="lore-tabs" role="tablist" aria-label="기밀 문서">
+          <button type="button" role="tab" data-lore-tab="story" aria-selected="false">주요 이야기</button>
+          <button type="button" role="tab" data-lore-tab="notice" aria-selected="true">공지사항<i class="lore-new" hidden></i></button>
+        </div>
+        <div class="lore-pane" id="loreStory" role="tabpanel" hidden>
+          <p class="fine-label">사건 분류 · 대규모 실종 / 2036.01.01</p>
+          <div class="paper-seal" aria-hidden="true">禁</div>
+          <h2 id="loreHeading">모든 무당이<br><em>사라진 밤.</em></h2>
+          <div class="gold-rule"></div>
+          <p>2035년 섣달그믐 밤, 인공지능 <strong>비령(秘靈)</strong>이 처음으로 모든 신의 응답을 하나로 통합했다. 예측 정확도 100%.</p>
+          <p>새해 첫날 아침, 신력 있는 무당들이 한꺼번에 사라졌다.</p>
+          <p class="lore-strong">남겨진 아이들의 손에는<br>물건이 하나씩 쥐여 있었다.</p>
+          <div class="paper-spacer"></div>
+          <div class="info-index"><span>실종 인원</span><strong>전원</strong></div>
+          <div class="info-index"><span>현재 상태</span><strong class="red">비령 통제 중</strong></div>
+          <div class="lore-volumes" id="loreVolumes"></div>
+        </div>
+        <div class="lore-pane lore-notice" id="loreNotice" role="tabpanel"></div>
+      </aside>
+
+      <section class="map-section" aria-labelledby="mapHeading">
+        <header class="map-heading">
+          <div><div class="map-kicker">DESTINATION SELECT / 五方</div><h2 id="mapHeading">오방 지도 <span>五方</span></h2></div>
+          <p><span class="blinking-square">■</span> 들어갈 장소를 누르세요</p>
+        </header>
+        <div class="zone-grid obang" role="group" aria-label="학당의 오방 지도">
+          <span class="pxwall obang-wall w-nw" aria-hidden="true"><i>乾</i></span>
+          <button class="zone-card north" data-zone="north" type="button">
+            <img src="assets/north_scene.png" alt="별빛 아래 금줄을 두른 산문과 등롱" class="zone-art">
+            <span class="zone-tint"></span><span class="inner-line"></span>
+            <span class="zone-number">01 <b>北</b> / NORTH</span>
+            <span class="zone-status"><i></i> 진입 가능</span>
+            <span class="zone-bottom"><span class="zone-text"><span class="zone-english">GATE OF THE MOUNTAIN</span><strong>산문</strong><small>금줄 밖으로는 나가지 마라</small></span><span class="enter-icon">↗</span></span>
+          </button>
+          <span class="pxwall obang-wall w-ne" aria-hidden="true"><i>艮</i></span>
+          <button class="zone-card west" data-zone="west" type="button">
+            <img src="assets/west_scene.png" alt="꽃나무와 등불이 있는 전통 생활관" class="zone-art">
+            <span class="zone-tint"></span><span class="inner-line"></span>
+            <span class="zone-number">03 <b>西</b> / WEST</span>
+            <span class="zone-status"><i></i> 진입 가능</span>
+            <span class="zone-bottom"><span class="zone-text"><span class="zone-english">HOUSE OF THE LEFT BEHIND</span><strong>생활관</strong><small>남겨진 자들이 잠드는 곳</small></span><span class="enter-icon">↗</span></span>
+          </button>
+          <button class="zone-card center" data-zone="center" type="button">
+            <img src="assets/center_scene.png" alt="별빛 아래 노란 기와를 얹은 사당과 석등, 금줄" class="zone-art">
+            <span class="inner-line"></span>
+            <span class="zone-number">00 <b>黃</b> / CENTER</span>
+            <span class="zone-status caution"><i></i> 출입 금지</span>
+            <span class="zone-bottom"><span class="zone-text"><span class="zone-english">THE YELLOW SHRINE</span><strong>사당</strong><small>노란 기와 아래, 누가 모셔져 있는가</small></span><span class="enter-icon">↗</span></span>
+          </button>
+          <button class="zone-card east" data-zone="east" type="button">
+            <img src="assets/east_scene.png" alt="별빛 아래 강학당과 계단, 불 밝힌 창" class="zone-art">
+            <span class="zone-tint"></span><span class="inner-line"></span>
+            <span class="zone-number">02 <b>東</b> / EAST</span>
+            <span class="zone-status"><i></i> 진입 가능</span>
+            <span class="zone-bottom"><span class="zone-text"><span class="zone-english">HALL OF TALISMANS</span><strong>강학당</strong><small>부적과 주문을 배우는 곳</small></span><span class="enter-icon">↗</span></span>
+          </button>
+          <span class="pxwall obang-wall w-sw" aria-hidden="true"><i>坤</i></span>
+          <button class="zone-card south" data-zone="south" type="button">
+            <img src="assets/south_scene.png" alt="붉은 봉인과 안개에 잠긴 비령산 금지된 동굴" class="zone-art">
+            <span class="zone-tint"></span><span class="inner-line"></span>
+            <span class="zone-number">04 <b>南</b> / SOUTH</span>
+            <span class="zone-status danger"><i></i> 위험 구역</span>
+            <span class="zone-bottom"><span class="zone-text"><span class="zone-english">THE FORBIDDEN PEAK</span><strong>비령산 금역</strong><small>그날의 진실이 묻힌 곳</small></span><span class="enter-icon">↗</span></span>
+          </button>
+          <span class="pxwall obang-wall w-se" aria-hidden="true"><i>巽</i></span>
+        </div>
+        <div class="map-legend" aria-label="오방색 범례"><span>● 청 · 동</span><span>● 적 · 남</span><span>● 황 · 중앙</span><span>● 백 · 서</span><span>● 흑 · 북</span></div>
+        <nav class="community-shortcuts" aria-label="비령의 소통 공간">
+          <button type="button" data-community="memos"><span class="shortcut-mark">☀</span><span>낮새들의 터</span><small>낮의 타임라인</small></button>
+          <button type="button" data-community="dm"><span class="shortcut-mark">☾</span><span>밤쥐들의 터</span><small>비밀 대화</small></button>
+          <button type="button" data-party-open><span class="shortcut-mark">鬼</span><span>도깨비들의 터</span><small>일행 대화</small></button>
+        </nav>
+      </section>
+
+      </div>
+      <section class="page-view pixel-panel" id="pageView" hidden aria-labelledby="panelTitle">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div><div class="corner c-bl"></div><div class="corner c-br"></div>
+        <header class="page-head">
+          <button type="button" class="page-back" id="pageBack">◂ 뒤로가기</button>
+          <div class="page-head-text"><span class="panel-eyebrow" id="panelEyebrow"></span><h2 id="panelTitle"></h2></div>
+          <a class="page-home" href="#/">사방 지도</a>
+          <button type="button" class="page-home page-map" id="innerMapBtn" data-open-map>내부 지도</button>
+          <button type="button" class="page-home page-party" id="partyHeadBtn" data-party-open hidden>도깨비들의 터</button>
+        </header>
+        <nav class="panel-tabs" id="panelTabs" hidden></nav>
+        <nav class="panel-chips" id="panelChips" hidden></nav>
+        <div class="panel-body" id="panelBody"></div>
+        <div class="play-host" id="playHost" hidden><div class="play-scope" id="playRoot"></div></div>
+      </section>
+      <aside class="status-panel pixel-panel" aria-labelledby="statusHeading">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div><div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="panel-heading"><span id="statusHeading">나의 상태</span><span>STATUS</span></div>
+        <button type="button" class="status-who" id="statusWho" title="내 프로필 열기">
+          <span class="status-avatar" id="statusAvatar" aria-hidden="true"></span>
+          <span class="status-who-text"><small id="statusTitle">칭호 없음</small><strong id="statusName">이름 없는 입산자</strong><em id="statusSub">프로필을 만들어 주세요</em></span>
+        </button>
+        <div class="status-conditions" id="statusConditions" aria-label="현재 상태" aria-live="polite"></div>
+        <div class="status-bars" id="statusBars"></div>
+        <div class="action-heading"><span>육조 스탯</span><span>SIX ROOTS</span></div>
+        <div class="status-stats" id="statusStats"></div>
+        <div class="quest-tracker" id="questTracker" aria-label="본편 퀘스트 진행" aria-live="polite"></div>
+        <div class="npc-tracker" id="npcTracker" aria-label="받은 부탁" hidden></div>
+        <button type="button" class="cafe-settle-btn" data-menu="cafe"><i>茶</i><span>카페 정산</span><small>카페 기록을 적고 보상 받기</small></button>
+        <div class="status-spacer"></div>
+        <div class="status-menu" role="group" aria-label="내 메뉴">
+          <button type="button" data-menu="inventory" data-tutorial-real-items-btn><i>囊</i><span>소지품</span></button>
+          <button type="button" data-menu="adapt"><i>適</i><span>적응 퀘스트</span><b id="statusAdapt"></b></button>
+          <button type="button" data-menu="codex"><i>鑑</i><span>업적 / 도감</span></button>
+          <button type="button" data-menu="money"><i>錢</i><span>소지금</span><b id="statusMoney">0냥</b></button>
+          <button type="button" data-menu="market"><i>市</i><span>벼룩시장</span></button>
+          <button type="button" data-menu="clubs"><i>社</i><span>동아리</span></button>
+        </div>
+        <div class="status-tools" data-admin-slot></div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-story"><span class="footer-diamond">◆</span> 그날 이후, 산에서는 매일 밤 방울 소리가 울린다.</div>
+      <div class="footer-actions"><button type="button" id="lanternBtn">☼ 등불 켜기</button><span>秘靈 · 16BIT OCCULT RPG</span></div>
+    </footer>
+  </div>
+
+  <div class="play-scope" id="playPortal"></div>
+  <dialog class="map-dialog" id="mapDialog" aria-labelledby="mapDialogTitle">
+    <div class="map-window">
+      <header class="map-window-head"><div><span class="community-overline">秘靈 / FLOOR MAP</span><h2 id="mapDialogTitle">내부 지도</h2></div><button type="button" class="community-close" id="mapClose" aria-label="내부 지도 닫기">✕</button></header>
+      <nav class="map-tabs" id="mapTabs" aria-label="건물 고르기"></nav>
+      <div class="map-body" id="mapBody"></div>
+      <p class="map-foot">■ 벽 · 방을 누르면 그 건물의 탐사로 간다. 기숙사와 산문에는 내부 지도가 없다.</p>
+    </div>
+  </dialog>
+  <div class="toast-stack" id="toastStack" popover="manual" aria-live="polite"></div>
+  <dialog class="community-dialog" id="communityDialog" aria-labelledby="communityTitle">
+    <div class="community-window">
+      <header class="community-window-head"><div><span class="community-overline">秘靈 / COMMUNICATION NETWORK</span><h2 id="communityTitle">낮새들의 터</h2></div><button type="button" class="community-close" id="communityClose" aria-label="커뮤니티 닫기">✕</button></header>
+      <nav class="community-tabs" aria-label="소통 공간 전환"><button type="button" data-community-tab="memos">☀ 낮새들의 터</button><button type="button" data-community-tab="dm">☾ 밤쥐들의 터</button><button type="button" data-community-tab="mail">✉ 우편함</button></nav>
+      <div class="community-account" id="communityAccount" aria-live="polite"></div>
+      <p class="community-feedback" id="communityFeedback" role="status" aria-live="polite" hidden></p>
+      <div class="community-content" id="communityContent"></div>
+    </div>
+  </dialog>
+  <dialog class="community-dialog codex-dialog" id="codexDialog" aria-labelledby="codexTitle">
+    <div class="community-window">
+      <header class="community-window-head"><div><span class="community-overline">圖鑑 / CODEX</span><h2 id="codexTitle">업적 / 도감</h2></div><button type="button" class="community-close" id="codexClose" aria-label="업적 / 도감 닫기">✕</button></header>
+      <nav class="community-tabs codex-tabs" id="codexTabs" aria-label="업적 / 도감 칸"></nav>
+      <div class="community-content codex-body" id="codexBody"></div>
+    </div>
+  </dialog>
+  <dialog class="community-dialog my-profile-dialog" id="myProfileDialog" aria-labelledby="myProfileTitle">
+    <div class="community-window">
+      <header class="community-window-head"><div><span class="community-overline">個人記錄 / MY PROFILE</span><h2 id="myProfileTitle">내 프로필</h2></div><button type="button" class="community-close" id="myProfileClose" aria-label="내 프로필 닫기">✕</button></header>
+      <div class="community-content my-profile-body" id="myProfileBody"></div>
+    </div>
+  </dialog>
+  <dialog class="community-profile-dialog" id="communityProfileDialog" aria-labelledby="profileTitle">
+    <div class="community-profile-head"><h2 id="profileTitle">프로필</h2><button type="button" id="profileClose" aria-label="프로필 닫기">✕</button></div>
+    <div class="community-profile-content" id="profileContent"></div>
+  </dialog>
+</body>
+</html>

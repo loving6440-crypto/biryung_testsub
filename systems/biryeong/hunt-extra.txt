@@ -1,0 +1,9 @@
+# v1.9.8 개척에서 덤으로 얻는 아이템 — 얻을 곳이 없던 일반 재료를 쉬운 산길(산길-1 ~ 산길 4)의 흔한 대상에 붙였다.
+# 개척 대상(종)|아이템|확률(0~1, 채집 · 수렵에 성공했을 때)|개수
+# ── 재료 ──
+stoneTower|broken-inkstick|0.2|1
+# vD.02.4 갈라진 붓(split-brush)은 덤불 → 쓰러진 고목으로 옮겼다(huntLevels.js HUNT_EXTRA_SPECIES)
+stonePillar|pencil|0.15|1
+azalea|cherry-branch|0.2|1
+pineTree|magpie-plain-feather|0.25|1
+# 본편 전용 아이템(st-…)은 일부러 붙이지 않는다 — 본편 이야기에서만 얻는다(아직 원고에 없는 것은 획득처 없음).
