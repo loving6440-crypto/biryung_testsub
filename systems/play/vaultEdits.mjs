@@ -22,7 +22,7 @@ export const VAULT_EDITS_D06 = [
    ],
    [
     "  const atkNow = base.atk + (s.es.atkBonus || 0) + (s.es.atkUp ? s.es.atkUp.amt : 0) + (s.es.statCopy > 0 ? Math.floor(Math.max(...STAT6.map((k) => Number(ctx.stats?.[k]) || 0)) / 2) : 0)",
-    "  const atkNow = Math.max(1,Math.floor((base.atk + (s.es.atkBonus || 0) + (s.es.atkUp ? s.es.atkUp.amt : 0) + (s.es.statCopy > 0 ? Math.floor(Math.max(...STAT6.map((k) => Number(ctx.stats?.[k]) || 0)) / 2) : 0) ) * (s.es.bryAttackHalfAct||s.es.bryAttackHalf>0 ? 0.5 : 1)))"
+    "  const atkNow = Math.max(1,Math.floor((base.atk + (s.es.atkBonus || 0) + (s.es.atkUp ? s.es.atkUp.amt : 0) + (s.es.statCopy > 0 ? Math.floor(Math.max(...STAT6.map((k) => Number(ctx.stats?.[k]) || 0)) / 2) : 0) ) * ((solo ? s.es.bryAttackHalf>0 : s.es.bryAttackHalfAct) ? 0.5 : 1)))"
    ],
    [
     "  const hurt = (raw, label, { blockable = true, kind } = {}) => {\n    // 내려쬐는 빛: 사용한 직후 들어오는 공격은 무조건 '막기'한 것으로 취급한다(1회 소모). (v71)",

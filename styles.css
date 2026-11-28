@@ -643,6 +643,7 @@ body.is-opening{overflow:hidden}
 .dex-line b{display:inline-block;min-width:44px;margin-right:6px;color:#d4b078;font-weight:normal}
 .dex-line.is-lore span{color:#d8cdb4}
 .dex-line.is-from span{color:#9fc3c8}
+.dex-line.is-progress span{color:#d5b579;font-variant-numeric:tabular-nums}
 .dex-line.is-hidden span,.dex-note.is-hidden,.dex-special.is-hidden{color:#5f7385;letter-spacing:.2em}
 .dex-note{margin:2px 0 4px;font-size:11px;line-height:1.7;color:#d8cdb4;word-break:keep-all}
 .dex-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0 2px;font-size:11px;color:#f0e4c8;font-variant-numeric:tabular-nums}

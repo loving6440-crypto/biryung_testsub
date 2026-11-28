@@ -94,3 +94,47 @@ test('V.01: 업데이트 노트 창 대신 동아리 창 — 동아리를 골라
   assert.ok(app.includes('api.clubBoard(c.id)') && app.includes("'club-tabs'"));
   assert.ok(host.includes('clubList: () => CLUBS.map(') && host.includes('clubMine: () => countsRef.current.club?.id ?? null'));
 });
+
+test('V.01: 첫 화면 기밀 문서 — 공지사항이 첫 탭 · 처음부터 열림, 주요 이야기는 옆 탭', () => {
+  const html = read('index.html');
+  const a = html.indexOf('data-lore-tab="notice" aria-selected="true"'), b = html.indexOf('data-lore-tab="story" aria-selected="false"');
+  assert.ok(a > 0 && b > a, '공지사항이 앞');
+  assert.ok(html.indexOf('id="loreNotice"') < html.indexOf('id="loreStory"') && html.includes('<div class="lore-pane" id="loreStory" role="tabpanel" hidden>'));
+});
+
+test('V.01: 영능력 점검 — 혼자 · 일행 전투에서 다르게 돌던 것', async () => {
+  const pt = read('systems/play/patches.mjs');
+  assert.ok(pt.includes("const buffed = false // V.01 생존본능은 효험과 상관없다"), '생존본능: 효험 의지력 받지 않음');
+  assert.ok(pt.includes("Math.max(Math.floor(s.php), Math.min(s.phpMax ?? 100, 100))") && pt.includes('healed.php = Math.max(healed.php, Math.min(healed.phpMax, 100))'), '형상 기억: 100까지, 깎지 않음');
+  assert.ok(pt.includes("if (id === 'warding-scripture' && !state.party)") && pt.includes('if (target && target.id !== m.id) target.mp'), '벽사진경: 일행 전용 · 나에게 두 번 채우지 않음');
+  assert.ok(pt.includes("x.mp+Math.max(0,Math.floor(r.shareMpAmount||0))"), '진리의 어둠: 바친 만큼');
+  assert.ok(pt.includes("stats: cur.starBonus ? withHidden(stats, { aggression: stats.aggression + cur.starBonus }) : stats,\\n"), '칠성낙인: 혼자일 때 영능력에도');
+  assert.ok(read('systems/play/vaultEdits.mjs').includes('((solo ? s.es.bryAttackHalf>0 : s.es.bryAttackHalfAct) ? 0.5 : 1)'), '한붙음: 혼자일 때 한 라운드 더 줄던 것');
+  const st = read('systems/play/src/steal.js');
+  assert.ok(st.includes("'geuseundae#2': { mp:0, shareRemainingMp:true, partyOnly:true }") && st.includes("'jangsanbeom#2': { mp:10, redirectNext:true, partyOnly:true }"));
+  const { V01_PSYCHIC_TEXT } = await import('../systems/play/src/psychicText.js');
+  for (const id of ['echo-form', 'warding-scripture', 'steal-geuseundae-2', 'steal-jangsanbeom-2']) assert.ok(V01_PSYCHIC_TEXT[id]?.detail);
+  const ctx = { window: {} }; new Function('window', read('codex-data.js'))(ctx.window);
+  const C = Object.fromEntries(ctx.window.BIRYEONG_CODEX.psychics.map((p) => [p.id, p]));
+  assert.ok(C['echo-form'].detail.includes('100까지') && C['warding-scripture'].detail.startsWith('일행 전투에서만'));
+});
+
+test('V.01: 기본 영능력 얻는 방법을 실제로 세고, 채우면 준다', async () => {
+  const PU = await import('../systems/play/src/psyUnlock.js');
+  const defs = [{ id: 'earth-step', label: '지신밟기' }];
+  let r = PU.notePsyBattle({ psychics: [] }, { g: 12, mp: 80, sc: 9, mist: 3, rash: 4, smash: 2, a: 5, hit: 1 }, { party: false, size: 1, win: true }, defs);
+  assert.deepEqual(r.got, []);
+  assert.equal(PU.psyProgressOf(r.player, 'earth-step').text, '12회 / 20회 (한 전투 최고)');
+  assert.equal(PU.psyProgressOf(r.player, 'seven-stars').text, '4회 / 20회');
+  r = PU.notePsyBattle(r.player, { g: 20, rash: 4 }, { party: false, size: 1, win: true }, defs);
+  assert.ok(r.got.includes('earth-step') && r.got.includes('spirit-barrier'), '한 판 방어 20 · 한 대도 안 맞고 이김');
+  assert.equal(r.player.psyProg.rash, 8, '누적은 더한다');
+  assert.equal(r.player.psyProg.guardBest, 20, '최고는 큰 쪽');
+  r = PU.notePsyBattle({ psychics: [] }, { a: 0, alone: 1, hit: 3 }, { party: true, size: 3, win: true, boss: true, partySize: 3 }, defs);
+  assert.ok(r.got.includes('karmic-recompense') && r.got.includes('falling-light') && !r.got.includes('dokkaebi-fire'));
+  r = PU.notePsyBattle({ psychics: [] }, { a: 2, hit: 1 }, { party: true, size: 2, win: true, boss: true, partySize: 3 }, defs);
+  assert.deepEqual(r.got, ['dokkaebi-fire']);
+  const pt = read('systems/play/patches.mjs'), host = read('systems/play/src/usePlayHost.js');
+  assert.ok(pt.includes("nurse: (p.psyProg?.nurse || 0) + 1") && host.includes('globalThis.__BRY_PSY_STAT = (stat, meta)') && host.includes('psyProgress: (id) =>'));
+  assert.ok(pt.includes("globalThis.__BRY_PSY_STAT?.(me.bryStat") && pt.includes("globalThis.__BRY_PSY_STAT?.(state.bryStat"));
+});

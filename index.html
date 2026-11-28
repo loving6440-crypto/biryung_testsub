@@ -128,9 +128,10 @@
         <div class="corner c-tl"></div><div class="corner c-tr"></div><div class="corner c-bl"></div><div class="corner c-br"></div>
         <div class="panel-heading"><span>기밀 문서</span><span>NO. 001</span></div>
         <div class="lore-tabs" role="tablist" aria-label="기밀 문서">
-          <button type="button" role="tab" data-lore-tab="story" aria-selected="false">주요 이야기</button>
           <button type="button" role="tab" data-lore-tab="notice" aria-selected="true">공지사항<i class="lore-new" hidden></i></button>
+          <button type="button" role="tab" data-lore-tab="story" aria-selected="false">주요 이야기</button>
         </div>
+        <div class="lore-pane lore-notice" id="loreNotice" role="tabpanel"></div>
         <div class="lore-pane" id="loreStory" role="tabpanel" hidden>
           <p class="fine-label">사건 분류 · 대규모 실종 / 2036.01.01</p>
           <div class="paper-seal" aria-hidden="true">禁</div>
@@ -144,7 +145,6 @@
           <div class="info-index"><span>현재 상태</span><strong class="red">비령 통제 중</strong></div>
           <div class="lore-volumes" id="loreVolumes"></div>
         </div>
-        <div class="lore-pane lore-notice" id="loreNotice" role="tabpanel"></div>
       </aside>
 
       <section class="map-section" aria-labelledby="mapHeading">

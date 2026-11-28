@@ -1070,7 +1070,20 @@
       if (k) card.append(h('p', 'dex-note', x.note), dexLine('의지력 소모', x.mp), dexLine('상세 설명', x.detail || x.note), dexLine('영향받는 스탯', x.affects));
       // 획득 여부와 무관하게 실제 도감 자료에 기록된 획득 조건을 보여준다.
       card.append(dexLine('얻는 방법', x.cond || '아직 정해지지 않았다.', 'is-from'));
+      // V.01 아직 못 얻었으면 지금까지 채운 횟수(n회 / n회)
+      if (!k && !dexAll()) { const pr = psyProgress(x, p); if (pr) card.append(dexLine('지금까지', pr, 'is-progress')); }
       list.append(card);
+    };
+    // V.01 진행: 빼앗은 영능력은 그 적을 쓰러뜨린 수, 기본 영능력은 실행 화면이 세는 칸
+    const psyProgress = (x, pl) => {
+      if (x.stolen) {
+        const n = Math.max(0, ...(x.src || []).map((id) => Number(pl.killCount?.[id]) || 0));
+        if (!x.boss) return `처치 ${n}회 / 30회`;
+        const pair = CODEX.psychics.filter((y) => y.stolen && y.boss && (y.src || []).some((id) => (x.src || []).includes(id)));
+        const owned = pair.filter((y) => mine.has(y.id)).length;
+        return `보스 처치 ${n}회 / ${20 * (owned + 1)}회${pair.length > 1 && !owned ? ' (20회째에 둘 중 하나 · 40회째에 나머지)' : ''}`;
+      }
+      return playApi()?.psyProgress?.(x.id)?.text || null;
     };
     const own = CODEX.psychics.filter((x) => !x.stolen), stolen = CODEX.psychics.filter((x) => x.stolen);
     body.append(h('p', 'panel-label codex-group', `영능력 · 익힌 것 ${own.filter(known).length} / ${own.length}`));

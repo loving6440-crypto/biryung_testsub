@@ -414,6 +414,7 @@ html[data-theme="light"] .dex-line{color:#455746}
 html[data-theme="light"] .dex-line b{color:#2b8751}
 html[data-theme="light"] .dex-line.is-lore span{color:#2c553a}
 html[data-theme="light"] .dex-line.is-from span{color:#375b60}
+html[data-theme="light"] .dex-line.is-progress span{color:#2a8650}
 html[data-theme="light"] .dex-line.is-hidden span,html[data-theme="light"] .dex-note.is-hidden,html[data-theme="light"] .dex-special.is-hidden{color:#708ea9}
 html[data-theme="light"] .dex-note{color:#2c553a}
 html[data-theme="light"] .dex-stats{color:#24452f}
